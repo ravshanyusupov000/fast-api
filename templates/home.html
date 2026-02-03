@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Bosh sahifa{% endblock %}
+
+{% block content %}
+
+{% if posts %}
+  {% for post in posts %}
+    <article class="post-card">
+      <h3><a href="/post/{{ post.id }}">{{ post.title }}</a></h3>
+
+      <p class="meta">
+        {{ post.author }} -
+        {% if post.created_at %}
+          {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+        {% else %}
+          ---
+        {% endif %}
+      </p>
+
+      <p>
+        {{ post.content[:200] }}
+        {% if post.content|length > 200 %}...{% endif %}
+      </p>
+
+      <a href="/post/{{ post.id }}" class="read-more">To'liq o'qish →</a>
+
+      <form action="/delete/{{ post.id }}" method="post"
+            onsubmit="return confirm('O‘chirasizmi?');"
+            style="display:inline; margin-left:10px;">
+        <button type="submit">O'chirish</button>
+      </form>
+
+    </article>
+  {% endfor %}
+{% else %}
+  <p>Hali postlar yo'q. <a href="/create">Birinchi postni yarating!</a></p>
+{% endif %}
+
+{% endblock %}

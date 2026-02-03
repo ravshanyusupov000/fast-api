@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title if post else "Post" }}{% endblock %}
+
+{% block content %}
+{% if post %}
+
+<article class="post-full">
+  <h2>{{ post.title }}</h2>
+
+  <p class="meta">
+    {{ post.author }} -
+    {% if post.created_at %}
+      {{ post.created_at.strftime('%d.%m.%Y %H:%M') }}
+    {% else %}
+      ---
+    {% endif %}
+  </p>
+
+  <div class="content">
+    {{ post.content }}
+  </div>
+
+  <div style="margin-top: 20px;">
+    <form action="/like/{{ post.id }}" method="post" style="display:inline;">
+      <button type="submit">👍 {{ post.likes }}</button>
+    </form>
+
+    <form action="/dislike/{{ post.id }}" method="post" style="display:inline; margin-left:10px;">
+      <button type="submit">👎 {{ post.dislikes }}</button>
+    </form>
+
+    <form action="/delete/{{ post.id }}" method="post"
+          onsubmit="return confirm('Rostan ham o‘chirmoqchimisiz?');"
+          style="display:inline; margin-left:10px;">
+      <button type="submit">Delete</button>
+    </form>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <a href="/" class="btn-back">← Orqaga</a>
+  </div>
+</article>
+
+{% else %}
+  <p>Post topilmadi</p>
+{% endif %}
+{% endblock %}
